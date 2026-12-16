@@ -412,25 +412,25 @@ p <-
     tooltip = paste0(
       "Country: ", country, "\n",
       "Population (millions): ", round(pop / 10 ^ 6, 1)
-      )
-    ) |>
+    )
+  ) |>
   ggplot(
     aes(x = reorder(country, -pop), y = pop, tooltip = tooltip)
-    ) +
+  ) +
   ggiraph::geom_col_interactive(
     fill = af_colour_values["dark-blue"]
-    ) +
+  ) +
   theme_af(ticks = "x") +
   theme(text = element_text(family = "")) +
   scale_y_continuous(
     limits = c(0, 350E6),
     labels = scales::label_number(scale = 1E-6),
     expand = expansion(mult = c(0, 0.1))
-    ) +
+  ) +
   labs(
     x = NULL,
     y = NULL
-    )
+  )
 
 ggiraph::girafe(ggobj = p)
 ```
