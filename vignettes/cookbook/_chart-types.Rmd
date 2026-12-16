@@ -351,7 +351,7 @@ pop_bar_data |>
 
 This bar chart uses the afcharts theme, and shows the populations of five countries of the Americas in descending order. The country names are given on the x-axis, with all chart text in black in a sans serif font. Four of the bars on the chart are light grey, and the bar for Brazil is filled in dark blue to highlight it.
 
-## Interactive charts
+## Interactive charts - `plotly`
 
 To make a `ggplot2` chart interactive, use `ggplotly()` from the `plotly` package. Note however that `ggplotly()` has a number of 'quirks', including the following:
 
@@ -361,7 +361,7 @@ To make a `ggplot2` chart interactive, use `ggplotly()` from the `plotly` packag
 
 **Note**: Interactive charts may not meet all accessibility requirements. We advise you to test any interactive charts with keyboard and screen reader users, to ensure they work correctly.
 
-```{r interactive-charts, eval = FALSE}
+```{r interactive-charts-i, eval = FALSE}
 p <-
   pop_bar_data |>
   # Format text for tooltips
@@ -395,8 +395,48 @@ plotly::ggplotly(p, tooltip = "text") |>
 <div class="chart-subtitle">Population of countries in the Americas (millions), 2007</div>
 
 ```{r, echo = FALSE}
-<<interactive-charts>>
+<<interactive-charts-i>>
 ```
 
 This is an interactive bar chart using the afcharts theme, showing the populations of the five most populous countries in the Americas. The bars are dark blue. A tooltip appears when hovering over each bar with the cursor, which shows a matching dark blue box with the country and population displayed in white text. Click and drag on the chart using the cursor to zoom in on the selected area. Click the 'home' icon in the top right corner to reset the view.
 
+## Interactive charts - `ggiraph`
+
+Another way of making a `ggplot2` chart interactive is to use the [`ggiraph`](https://www.ardata.fr/ggiraph-book/) package. You can make your chart interactive by using one of the interactive geoms, scales, or labels from the `ggiraph` package (an in-depth explanation can be seen [here](https://www.ardata.fr/ggiraph-book/interactive.html)) when creating your `ggplot2` chart. Below is an example using `geom_col_interactive`. To display your interactive chart, simply pass the `ggplot2` object as an argument to the `girafe` function.
+
+```{r interactive-charts-ii, eval = FALSE}
+p <-
+  pop_bar_data |>
+  # Format text for tooltips
+  mutate(
+    tooltip = paste0(
+      "Country: ", country, "\n",
+      "Population (millions): ", round(pop / 10 ^ 6, 1)
+    )
+  ) |>
+  ggplot(
+    aes(x = reorder(country, -pop), y = pop, tooltip = tooltip)
+  ) +
+  ggiraph::geom_col_interactive(
+    fill = af_colour_values["dark-blue"]
+  ) +
+  theme_af(ticks = "x") +
+  theme(text = element_text(family = "")) +
+  scale_y_continuous(
+    limits = c(0, 350E6),
+    labels = scales::label_number(scale = 1E-6),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  labs(
+    x = NULL,
+    y = NULL
+  )
+
+ggiraph::girafe(ggobj = p)
+```
+<div class="chart-title">The U.S.A. is the most populous country in the Americas</div>
+<div class="chart-subtitle">Population of countries in the Americas (millions), 2007</div>
+
+```{r, echo = FALSE}
+<<interactive-charts-ii>>
+```

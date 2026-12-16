@@ -46,7 +46,8 @@ Suggests:
     gapminder,
     diffviewer,
     vdiffr,
-    withr
+    withr,
+    ggiraph
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.0.0
