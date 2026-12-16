@@ -47,6 +47,7 @@ Suggests:
     gapminder,
     diffviewer,
     vdiffr,
-    withr
+    withr,
+    ggiraph
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
