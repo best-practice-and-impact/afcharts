@@ -420,6 +420,8 @@ p <-
   ggiraph::geom_col_interactive(
     fill = af_colour_values["dark-blue"]
     ) +
+  theme_af(ticks = "x") +
+  theme(text = element_text(family = "")) +
   scale_y_continuous(
     limits = c(0, 350E6),
     labels = scales::label_number(scale = 1E-6),
